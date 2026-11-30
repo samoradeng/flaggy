@@ -74,12 +74,13 @@ class GlobalLeaderboard {
     }
 
     // Calculate fair score (lower is better)
-    // attempts = wrongCount + 1 (1 = perfect, 2 = 1 wrong, etc.)
+    // ACCURACY-FIRST: More correct answers always beats fewer, then time is tiebreaker
+    // attempts = 6 - correctCount (1 = 5/5 perfect, 2 = 4/5, etc.)
     calculateScore(timeMilliseconds, attempts) {
-        // Base score is time in milliseconds
-        // Add penalty: (attempts - 1) * 10000ms (10 seconds per wrong answer)
-        // attempts=1 (0 wrong) = no penalty, attempts=2 (1 wrong) = +10s, etc.
-        return timeMilliseconds + ((attempts - 1) * 10000);
+        // Huge penalty per wrong answer (1,000,000ms = ~16 min) ensures:
+        // - 5/5 always beats 4/5, regardless of time
+        // - Within same accuracy tier, faster time wins
+        return timeMilliseconds + ((attempts - 1) * 1000000);
     }
 
     // Submit score to global leaderboard with retries
