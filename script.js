@@ -1603,118 +1603,179 @@ function shareTextFallback(result) {
 async function generateDailyShareCard(result) {
     const canvas = document.createElement('canvas');
     canvas.width = 1080;
-    canvas.height = 1080; // Square for Instagram
+    canvas.height = 1080;
     const ctx = canvas.getContext('2d');
 
-    // Background gradient
+    const score = result.score;
+    const isPerfect = score === 5;
+    const dayNum = dailyChallenge.getDayNumber();
+    const streak = dailyChallenge.getCurrentStreak();
+    const timeStr = (result.timeMs / 1000).toFixed(2) + 's';
+
+    // Dynamic gradient based on performance
     const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-    gradient.addColorStop(0, '#667eea');
-    gradient.addColorStop(1, '#764ba2');
+    if (isPerfect) {
+        gradient.addColorStop(0, '#10b981');
+        gradient.addColorStop(0.5, '#059669');
+        gradient.addColorStop(1, '#047857');
+    } else if (score >= 4) {
+        gradient.addColorStop(0, '#667eea');
+        gradient.addColorStop(1, '#764ba2');
+    } else if (score >= 3) {
+        gradient.addColorStop(0, '#f59e0b');
+        gradient.addColorStop(1, '#d97706');
+    } else {
+        gradient.addColorStop(0, '#6366f1');
+        gradient.addColorStop(1, '#4f46e5');
+    }
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Subtle pattern (seeded for consistency)
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
-    const patternPositions = [
-        [120, 180, 70], [900, 120, 90], [180, 850, 80],
-        [920, 900, 65], [540, 950, 75], [80, 500, 60],
-        [1000, 540, 85]
-    ];
-    patternPositions.forEach(([x, y, size]) => {
+    // Animated-looking circles in background
+    ctx.globalAlpha = 0.1;
+    for (let i = 0; i < 8; i++) {
+        const x = 100 + (i * 130) % canvas.width;
+        const y = 150 + (i * 170) % canvas.height;
+        const size = 60 + (i * 20) % 100;
         ctx.beginPath();
         ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fillStyle = 'white';
         ctx.fill();
-    });
+    }
+    ctx.globalAlpha = 1;
 
-    // White card (compact - no flags shown to avoid spoilers)
-    const cardX = 60;
-    const cardY = 170;
-    const cardWidth = canvas.width - 120;
-    const cardHeight = 400;
+    // Confetti for perfect scores
+    if (isPerfect) {
+        const confettiColors = ['#FFFC00', '#FF6B6B', '#4ECDC4', '#FFE66D', '#95E1D3'];
+        for (let i = 0; i < 40; i++) {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * 400 + 50;
+            const size = Math.random() * 20 + 8;
+            const rotation = Math.random() * Math.PI;
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rotation);
+            ctx.fillStyle = confettiColors[i % confettiColors.length];
+            ctx.fillRect(-size/2, -size/4, size, size/2);
+            ctx.restore();
+        }
+    }
 
-    ctx.fillStyle = 'white';
+    // Main content area - glassmorphism card
+    const cardX = 80;
+    const cardY = 200;
+    const cardWidth = canvas.width - 160;
+    const cardHeight = 580;
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
     ctx.beginPath();
-    ctx.roundRect(cardX, cardY, cardWidth, cardHeight, 40);
+    ctx.roundRect(cardX, cardY, cardWidth, cardHeight, 48);
     ctx.fill();
 
-    // Logo
-    const logoSize = 100;
+    // Inner white card
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+    ctx.beginPath();
+    ctx.roundRect(cardX + 20, cardY + 20, cardWidth - 40, cardHeight - 40, 36);
+    ctx.fill();
+
+    // Logo at top
+    const logoSize = 80;
     const logoX = canvas.width / 2;
-    const logoY = 85;
+    const logoY = 130;
+
+    ctx.beginPath();
+    ctx.arc(logoX, logoY, logoSize / 2 + 4, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.3)';
+    ctx.fill();
 
     ctx.beginPath();
     ctx.arc(logoX, logoY, logoSize / 2, 0, Math.PI * 2);
     ctx.fillStyle = '#FFFC00';
     ctx.fill();
     ctx.strokeStyle = '#000';
-    ctx.lineWidth = 5;
+    ctx.lineWidth = 4;
     ctx.stroke();
 
-    ctx.font = 'bold 60px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.font = 'bold 48px -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.lineWidth = 5;
     ctx.strokeStyle = '#000';
+    ctx.lineWidth = 4;
     ctx.strokeText('F', logoX, logoY);
     ctx.fillStyle = 'white';
     ctx.fillText('F', logoX, logoY);
     ctx.textBaseline = 'alphabetic';
 
-    // Day number - purple to match passport card
-    const dayNum = dailyChallenge.getDayNumber();
-    ctx.font = '28px -apple-system, BlinkMacSystemFont, sans-serif';
-    ctx.fillStyle = '#667eea';
-    ctx.fillText(`DAILY #${dayNum}`, canvas.width / 2, cardY + 55);
+    // Day badge
+    ctx.font = '600 32px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillStyle = '#6366f1';
+    ctx.fillText(`DAY ${dayNum}`, canvas.width / 2, cardY + 70);
 
-    // Draw result squares - same size as flag circles for alignment
-    const squareSize = 90;  // Match flag size
-    const squareGap = 24;   // Match flag gap
-    const totalSquaresWidth = (squareSize * 5) + (squareGap * 4);
-    const squaresStartX = (canvas.width - totalSquaresWidth) / 2;
-    const squaresY = cardY + 115;
+    // Big score - the hero
+    ctx.font = 'bold 180px -apple-system, BlinkMacSystemFont, sans-serif';
+    if (isPerfect) {
+        ctx.fillStyle = '#10b981';
+    } else {
+        ctx.fillStyle = '#1f2937';
+    }
+    ctx.fillText(`${score}/5`, canvas.width / 2, cardY + 220);
+
+    // Result squares - smaller, more elegant
+    const squareSize = 56;
+    const squareGap = 16;
+    const totalWidth = (squareSize * 5) + (squareGap * 4);
+    const startX = (canvas.width - totalWidth) / 2;
+    const squaresY = cardY + 280;
 
     result.results.forEach((r, i) => {
-        const x = squaresStartX + (i * (squareSize + squareGap));
-
-        // Draw square with gradient effect
+        const x = startX + (i * (squareSize + squareGap));
         if (r === 'correct') {
-            const squareGrad = ctx.createLinearGradient(x, squaresY, x, squaresY + squareSize);
-            squareGrad.addColorStop(0, '#22c55e');
-            squareGrad.addColorStop(1, '#16a34a');
-            ctx.fillStyle = squareGrad;
-        } else if (r === 'wrong') {
-            ctx.fillStyle = '#1f2937';
+            ctx.fillStyle = '#22c55e';
         } else {
-            ctx.fillStyle = '#dc2626';
+            ctx.fillStyle = '#e5e7eb';
         }
-
         ctx.beginPath();
-        ctx.roundRect(x, squaresY, squareSize, squareSize, 16);
+        ctx.roundRect(x, squaresY, squareSize, squareSize, 12);
         ctx.fill();
-
-        // Add subtle highlight for correct squares
-        if (r === 'correct') {
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
-            ctx.beginPath();
-            ctx.roundRect(x + 6, squaresY + 6, squareSize - 12, squareSize / 2 - 6, 10);
-            ctx.fill();
-        }
     });
 
-    // Time - the competitive element
-    const timeStr = (result.timeMs / 1000).toFixed(2) + 's';
-    ctx.font = 'bold 56px -apple-system, BlinkMacSystemFont, sans-serif';
-    ctx.fillStyle = '#667eea';
-    ctx.fillText(`⚡ ${timeStr}`, canvas.width / 2, cardY + 305);
+    // Time with lightning
+    ctx.font = 'bold 64px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillStyle = '#6366f1';
+    ctx.fillText(`⚡ ${timeStr}`, canvas.width / 2, cardY + 410);
 
-    // No flags shown - they're spoilers!
+    // Streak badge if > 1
+    if (streak > 1) {
+        const streakText = `🔥 ${streak} day streak`;
+        ctx.font = '600 36px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillStyle = '#f97316';
+        ctx.fillText(streakText, canvas.width / 2, cardY + 490);
+    }
 
-    // Footer - detect platform
-    const isAndroid = /android/i.test(navigator.userAgent);
-    const storeName = isAndroid ? 'Google Play' : 'the App Store';
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-    ctx.font = '34px -apple-system, BlinkMacSystemFont, sans-serif';
-    ctx.fillText(`📲 Download Flagtriv on ${storeName}`, canvas.width / 2, canvas.height - 55);
+    // Fun tagline based on performance
+    let tagline = '';
+    if (isPerfect && result.timeMs < 10000) {
+        tagline = 'LIGHTNING FAST 🏆';
+    } else if (isPerfect) {
+        tagline = 'PERFECT ROUND ✨';
+    } else if (score === 4) {
+        tagline = 'SO CLOSE!';
+    } else if (score === 3) {
+        tagline = 'NOT BAD';
+    } else if (score <= 2) {
+        tagline = 'BETTER LUCK TOMORROW';
+    }
+
+    if (tagline && streak <= 1) {
+        ctx.font = '600 32px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillStyle = isPerfect ? '#10b981' : '#6b7280';
+        ctx.fillText(tagline, canvas.width / 2, cardY + 490);
+    }
+
+    // CTA at bottom
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+    ctx.font = '500 34px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText('Can you beat this? → flagtriv.com', canvas.width / 2, canvas.height - 70);
 
     return canvas;
 }
