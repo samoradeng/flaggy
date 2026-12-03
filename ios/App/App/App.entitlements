@@ -7,5 +7,9 @@
 		<string>applinks:flagtriv.com</string>
 		<string>applinks:www.flagtriv.com</string>
 	</array>
+	<key>com.apple.developer.applesignin</key>
+	<array>
+		<string>Default</string>
+	</array>
 </dict>
 </plist>

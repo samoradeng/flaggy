@@ -197,9 +197,9 @@ class AuthManager {
             console.log('🍎 SignInWithApple plugin:', SignInWithApple);
 
             if (!SignInWithApple) {
-                const errorMsg = 'SignInWithApple plugin not available';
-                console.error('🍎', errorMsg);
-                this.showToast('❌ ' + errorMsg);
+                const errorMsg = 'Sign in with Apple is not available on this device. Please try email sign in instead.';
+                console.error('🍎 SignInWithApple plugin not available');
+                this.showToast(errorMsg);
                 throw new Error(errorMsg);
             }
 
@@ -224,8 +224,9 @@ class AuthManager {
 
             if (error) {
                 console.error('🍎 Supabase error:', error);
-                this.showToast('❌ ' + error.message);
-                return { success: false, error: error.message };
+                const userMsg = 'Sign in failed. Please try email sign in instead.';
+                this.showToast(userMsg);
+                return { success: false, error: userMsg };
             }
 
             console.log('🍎 Sign in successful!');
@@ -235,12 +236,14 @@ class AuthManager {
 
         } catch (error) {
             console.error('🍎 Apple Sign In error:', error);
-            // User cancelled or error occurred
+            // User cancelled
             if (error.message?.includes('canceled') || error.message?.includes('cancelled') || error.code === 1001) {
                 return { success: false, error: 'Sign in cancelled' };
             }
-            this.showToast('❌ ' + (error.message || 'Apple Sign In failed'));
-            return { success: false, error: error.message || 'Apple Sign In failed' };
+            // Provide a user-friendly fallback message
+            const userMsg = 'Sign in failed. Please try email sign in instead.';
+            this.showToast(userMsg);
+            return { success: false, error: userMsg };
         }
     }
 
