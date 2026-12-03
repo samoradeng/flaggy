@@ -1626,11 +1626,11 @@ async function generateDailyShareCard(result) {
         ctx.fill();
     });
 
-    // White card
+    // White card (compact - no flags shown to avoid spoilers)
     const cardX = 60;
     const cardY = 170;
     const cardWidth = canvas.width - 120;
-    const cardHeight = 560;
+    const cardHeight = 400;
 
     ctx.fillStyle = 'white';
     ctx.beginPath();
@@ -1707,56 +1707,7 @@ async function generateDailyShareCard(result) {
     ctx.fillStyle = '#667eea';
     ctx.fillText(`⚡ ${timeStr}`, canvas.width / 2, cardY + 305);
 
-    // Draw actual flag images in circles - aligned with squares above
-    const flagSize = 90;
-    const flagGap = 24;
-    const totalFlagsWidth = (flagSize * 5) + (flagGap * 4);
-    const flagsStartX = (canvas.width - totalFlagsWidth) / 2;
-    const flagsY = cardY + 360;
-
-    for (let i = 0; i < result.flags.length; i++) {
-        const flag = result.flags[i];
-        const x = flagsStartX + (i * (flagSize + flagGap)) + flagSize / 2;
-        const y = flagsY + flagSize / 2;
-
-        try {
-            const flagSrc = countries[flag.code]?.flag?.large || `flags/${flag.code.toLowerCase()}.svg`;
-            const flagImg = await loadImage(flagSrc);
-
-            // Draw circular flag with shadow
-            ctx.save();
-            ctx.shadowColor = 'rgba(0,0,0,0.15)';
-            ctx.shadowBlur = 8;
-            ctx.shadowOffsetY = 3;
-
-            ctx.beginPath();
-            ctx.arc(x, y, flagSize / 2, 0, Math.PI * 2);
-            ctx.clip();
-
-            // Draw flag image scaled to cover circle
-            const imgSize = Math.max(flagImg.width, flagImg.height);
-            const scale = flagSize / Math.min(flagImg.width, flagImg.height) * 1.2;
-            const drawWidth = flagImg.width * scale;
-            const drawHeight = flagImg.height * scale;
-            ctx.drawImage(flagImg, x - drawWidth / 2, y - drawHeight / 2, drawWidth, drawHeight);
-
-            ctx.restore();
-
-            // Draw border
-            ctx.strokeStyle = 'rgba(0,0,0,0.1)';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.arc(x, y, flagSize / 2, 0, Math.PI * 2);
-            ctx.stroke();
-        } catch (e) {
-            // Fallback: draw placeholder circle
-            ctx.fillStyle = '#e5e7eb';
-            ctx.beginPath();
-            ctx.arc(x, y, flagSize / 2, 0, Math.PI * 2);
-            ctx.fill();
-        }
-    }
-
+    // No flags shown - they're spoilers!
 
     // Footer - detect platform
     const isAndroid = /android/i.test(navigator.userAgent);
