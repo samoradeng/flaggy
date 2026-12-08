@@ -10,6 +10,65 @@
     pointer-events: none;
 }
 
+/* iOS App Banner for non-Safari browsers */
+#ios-app-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 12px 16px;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 99998;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+#ios-app-banner .banner-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #FFFC00;
+    padding: 6px;
+    box-sizing: border-box;
+}
+#ios-app-banner .banner-text {
+    flex: 1;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+#ios-app-banner .banner-text strong {
+    font-size: 15px;
+    font-weight: 600;
+}
+#ios-app-banner .banner-text span {
+    font-size: 12px;
+    opacity: 0.9;
+}
+#ios-app-banner .banner-btn {
+    background: white;
+    color: #667eea;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+#ios-app-banner .banner-close {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.8);
+    font-size: 24px;
+    padding: 4px 8px;
+    cursor: pointer;
+    line-height: 1;
+}
+
 /* Animated Splash Screen */
 #app-splash {
     position: fixed;

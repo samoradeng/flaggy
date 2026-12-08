@@ -159,6 +159,17 @@
     <!-- Safe area cover to hide grey line -->
     <div id="safe-area-cover"></div>
 
+    <!-- Custom App Banner for iOS non-Safari browsers -->
+    <div id="ios-app-banner" style="display: none;">
+        <img src="images/FLAGTRIV LOGO.svg" alt="Flagtriv" class="banner-icon">
+        <div class="banner-text">
+            <strong>Flagtriv</strong>
+            <span>Get the app for the best experience</span>
+        </div>
+        <a href="https://apps.apple.com/us/app/flagtriv/id6832629215" class="banner-btn">GET</a>
+        <button class="banner-close" onclick="dismissAppBanner()">&times;</button>
+    </div>
+
     <!-- Animated Splash Screen -->
     <div id="app-splash">
         <div class="splash-content">
@@ -1016,6 +1027,27 @@
                 }
             });
         }
+    </script>
+
+    <!-- iOS App Banner for Chrome/Firefox (Safari uses native Smart App Banner) -->
+    <script>
+        function dismissAppBanner() {
+            document.getElementById('ios-app-banner').style.display = 'none';
+            try { localStorage.setItem('app_banner_dismissed', 'true'); } catch(e) {}
+        }
+
+        (function() {
+            // Don't show if: not iOS, is Safari, is in app, or already dismissed
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            const isSafari = /Safari/.test(navigator.userAgent) && !/Chrome|CriOS|FxiOS/.test(navigator.userAgent);
+            const isInApp = window.Capacitor?.isNativePlatform?.();
+            let dismissed = false;
+            try { dismissed = localStorage.getItem('app_banner_dismissed') === 'true'; } catch(e) {}
+
+            if (isIOS && !isSafari && !isInApp && !dismissed) {
+                document.getElementById('ios-app-banner').style.display = 'flex';
+            }
+        })();
     </script>
 
     <!-- Register Service Worker for PWA -->
