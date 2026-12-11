@@ -1296,6 +1296,11 @@ function showDailyComplete() {
         return;
     }
 
+    // Check if this was a dare challenge - show comparison first
+    if (window.dareFriends?.showChallengeComparison(result)) {
+        // Comparison is shown, but also show daily complete behind it
+    }
+
     // Hide other screens
     document.getElementById('game-container').style.display = 'none';
     document.getElementById('top-bar').style.display = 'none';

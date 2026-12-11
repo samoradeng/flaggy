@@ -3997,3 +3997,328 @@ body {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
 }
+
+/* =====================================================
+   DARE FRIENDS & INVITE SYSTEM
+   ===================================================== */
+
+/* Dare Friends Button */
+.dare-btn {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+.dare-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(249, 115, 22, 0.4);
+}
+.dare-btn:active {
+    transform: translateY(0);
+}
+
+/* Invite Options in Lobby */
+.invite-section {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 16px 0;
+}
+.invite-section h3 {
+    margin: 0 0 16px 0;
+    font-size: 18px;
+}
+.invite-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.invite-option {
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+.invite-option:hover {
+    border-color: #667eea;
+    background: #f8f7ff;
+}
+.invite-icon {
+    font-size: 28px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f4f6;
+    border-radius: 10px;
+}
+.invite-label {
+    font-weight: 600;
+    font-size: 16px;
+    color: #1f2937;
+    display: block;
+}
+.invite-desc {
+    font-size: 13px;
+    color: #6b7280;
+    display: block;
+    margin-top: 2px;
+}
+
+/* QR Code Modal */
+.qr-modal-content {
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    max-width: 360px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+}
+.qr-modal-content h2 {
+    margin: 0 0 20px 0;
+    font-size: 24px;
+    color: #1f2937;
+}
+#qr-code-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    background: white;
+    border-radius: 16px;
+    margin-bottom: 16px;
+}
+#qr-code-container canvas,
+#qr-code-container img {
+    border-radius: 8px;
+}
+.qr-hint {
+    color: #6b7280;
+    font-size: 14px;
+    margin: 0 0 16px 0;
+}
+.qr-player-count {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 24px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* Dare Modal */
+.dare-modal-content {
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+}
+.dare-modal-content h2 {
+    margin: 0;
+    font-size: 28px;
+    color: #1f2937;
+}
+.dare-subtitle {
+    color: #6b7280;
+    margin: 8px 0 24px 0;
+}
+.your-score-preview {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+.score-label {
+    font-size: 14px;
+    opacity: 0.9;
+    display: block;
+    margin-bottom: 4px;
+}
+.score-value {
+    font-size: 48px;
+    font-weight: 700;
+    display: block;
+}
+.score-time {
+    font-size: 20px;
+    opacity: 0.9;
+}
+.dare-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.dare-option {
+    background: #f3f4f6;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 16px;
+    font-weight: 500;
+    color: #1f2937;
+}
+.dare-option:hover {
+    background: #e5e7eb;
+}
+.dare-icon {
+    font-size: 24px;
+}
+
+/* Score to Beat Banner */
+#score-to-beat-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    color: white;
+    padding: 12px 16px;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 9000;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+.challenger-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.challenger-name {
+    font-weight: 700;
+    font-size: 16px;
+}
+.challenger-text {
+    font-size: 13px;
+    opacity: 0.9;
+}
+.score-to-beat {
+    text-align: right;
+}
+#score-to-beat-value {
+    font-size: 24px;
+    font-weight: 700;
+    display: block;
+}
+#score-to-beat-time {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Challenge Comparison Screen */
+.comparison-content {
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+}
+.comparison-content h2 {
+    margin: 0 0 24px 0;
+    font-size: 28px;
+}
+.comparison-cards {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.comparison-card {
+    background: #f3f4f6;
+    border-radius: 16px;
+    padding: 20px 24px;
+    min-width: 120px;
+}
+.comparison-card.you {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: white;
+}
+.comparison-card.them {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+.comparison-label {
+    font-size: 14px;
+    display: block;
+    margin-bottom: 8px;
+    opacity: 0.9;
+}
+.comparison-score {
+    font-size: 36px;
+    font-weight: 700;
+    display: block;
+}
+.comparison-time {
+    font-size: 16px;
+    opacity: 0.85;
+}
+.comparison-vs {
+    font-size: 20px;
+    font-weight: 700;
+    color: #9ca3af;
+}
+.comparison-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+#close-comparison-btn {
+    background: #e5e7eb;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    color: #4b5563;
+}
+
+/* Modal close button */
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: #f3f4f6;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+}
+.modal-close:hover {
+    background: #e5e7eb;
+}
