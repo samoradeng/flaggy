@@ -1757,30 +1757,25 @@ async function generateDailyShareCard(result) {
         ctx.fillText(streakText, canvas.width / 2, cardY + 490);
     }
 
-    // Fun tagline based on performance
-    let tagline = '';
-    if (isPerfect && result.timeMs < 10000) {
-        tagline = 'LIGHTNING FAST 🏆';
-    } else if (isPerfect) {
-        tagline = 'PERFECT ROUND ✨';
-    } else if (score === 4) {
-        tagline = 'SO CLOSE!';
-    } else if (score === 3) {
-        tagline = 'NOT BAD';
-    } else if (score <= 2) {
-        tagline = 'BETTER LUCK TOMORROW';
+    // Brand tagline - elegant, not gamey
+    const brandQuestion = 'How well do you know your world?';
+    if (streak <= 1) {
+        ctx.font = '500 28px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillStyle = '#6b7280';
+        ctx.fillText(brandQuestion, canvas.width / 2, cardY + 490);
     }
 
-    if (tagline && streak <= 1) {
-        ctx.font = '600 32px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.fillStyle = isPerfect ? '#10b981' : '#6b7280';
-        ctx.fillText(tagline, canvas.width / 2, cardY + 490);
-    }
-
-    // CTA at bottom
+    // Bottom area - brand sign-off
     ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
-    ctx.font = '500 34px -apple-system, BlinkMacSystemFont, sans-serif';
-    ctx.fillText('Can you beat this? → flagtriv.com', canvas.width / 2, canvas.height - 70);
+
+    // flagtriv wordmark
+    ctx.font = '600 36px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText('flagtriv.', canvas.width / 2, canvas.height - 100);
+
+    // Brand sign-off
+    ctx.font = '400 28px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+    ctx.fillText('Stay curious.', canvas.width / 2, canvas.height - 55);
 
     return canvas;
 }
